@@ -1,18 +1,17 @@
 # READ ME
 ## Structure of the project :
 project/
-├── data/ data
-│ ├── raw/ never modified
-│ └── processed/
-├── notebooks/ notebooks │ ├── 01_exploration.ipynb
-│ ├── 02_preprocessing.ipynb
-│ └── 03_training.ipynb
-├── src/ functions │ ├── __init__.py
-│ ├── utils.py
+├── .venv
+├── Cleaned-data/
+├── Data/
+├── Notebooks/
+├── Models/
 │ └── student.py
-├── results/ outputs ├── .venv/ not versioned
+├── Results/
+├── Report
 ├── config.yaml
-├── requirements.txt ├── .gitignore
+├── requirements.txt 
+├── .gitignore
 └── README.md
 
 ## Things to do :   

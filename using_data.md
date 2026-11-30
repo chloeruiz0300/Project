@@ -7,8 +7,8 @@ Nous pensons que la météo (température, pluie, neige, grêle et vent), la fr�
 2. Dates : 
     - *On enlève complètement la période COVID* : 2020-03-15 et après ✅
     - On groupe par ligne, par sens et par heures et on compte le flow ✅
-    - On enlève les jours avec une valeur de flow abérante : flow = 0
-    - On ajoute les créneaux absents s'il n'y a pas eu de validation pendant une heure à un arrêt par exemple. 
+    - On enlève les jours avec une valeur de flow abérante : flow = 0 ✅
+    - On ajoute les créneaux absents s'il n'y a pas eu de validation pendant une heure à un arrêt par exemple. ❌
 3. Ajout de colonnes : 
     - Colonnes de dates et heure : 
         - Jour de la semaine ✅
