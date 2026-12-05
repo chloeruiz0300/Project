@@ -10,7 +10,7 @@
 \usepackage{hyperref}           % liens cliquables
 
 \title{Project Report}
-\author{Baptiste BERT, Maxime FERNANDEZ, Chloé RUIZ}
+\author{Baptiste BERT, Chloé RUIZ}
 \date{\today}
 
 \begin{document}
@@ -20,20 +20,108 @@
 
 \chapter{Context and Question}
 \section{Context of the project}
+\paragraph{}
 As part of this course, we were asked to work on a Data science and Machine learning project
-with mobility datasets locaated in Lyon.
-The goal of this project is to analyze a dataset and extract meaningful insights that can help answer a specific question.
+with mobility datasets located in Lyon. 
+The goal of this project is to analyze a data set and extract meaningful insights that can help answer a specific question. 
+\paragraph{}
+We chose to focus on the public transport database and more specifically on the T1 tram line in Lyon. We wanted to do a lot of things and we were maybe too ambitious.
+As we read the $ref\_tram\_bus$ file, we saw that there was the number of passenger flow every 15 minutes for each stop.
+We then settled on a more reasonable project : trying to predict the flow of passengers 
 
 \section{Project Questions}
-Our work will focus on the T1 tramway line in Lyon. We will try to answer the following question:
+\paragraph{}
+We thought it might be interesting to look at the flow of passengers and try to predict it, hence this main question :
 \begin{center}
-    \textbf{Can we predict the hourly affluence of the T1 tramway line?}
+    \textbf{Can we predict the hourly affluence of the T1 tram line?}
 \end{center}
 
-\chapter{Data and Assumptions}
-\section{Données}
+\chapter{Hypotheses, Data and Assumptions}
+\section{Hypotheses}
+\paragraph{}
+We thought the features that could help us predict the passenger's flow were : 
 
-\chapter{Preparation and Features}
+\begin{itemize}
+    \item The flow of passengers of earlier months, weeks, hours, minutes. 
+    \item Special events (mainly holidays)
+    \item Working days and peak hours
+    \item The weather, mainly rain and snow
+    \item The number of passengers already in the tram, so if the tram is full, or not. 
+\end{itemize}
+
+\paragraph{}
+You can see that some features are somewhat classical in data science (using the flow of passengers of earlier and collective events), while others are more about our human perceptions. 
+The weather and number of passengers already in the tram are more of this last type. We though it was difficult to know if the last type of data would be useful for the model or not, since it's mainly an individual choice and not a global feature. 
+
+\section{Data}
+\paragraph{}
+So, as we've seen, we have the flow of passengers for each stations every 15 minutes. 
+We didn't used the hourly data set because grouping data per hour isn't a difficult thing to do, so we wanted to feel free to go into details later if it was necessary and we had the time. 
+\paragraph{}
+Then we needed to find a data set with weather data from November 2019 to March of 2020 in Lyon. 
+Thankfully, we found them on the 
+\hyperlink{https://historique-meteo.net}{historique-meteo.net} 
+website. We had two data sets, one for 2019 and one for 2020. 
+\begin{center}
+    \text{We then tried to prepare the ground for data preparation.}
+\end{center}
+
+\section{Assumptions}
+\paragraph{}
+We assumed that the COVID period wasn't really representative of the T1 tram flow, hence, we statued to remove the data after the 15 March 2020. \newline 
+Futhermore, we saw during our exploration of the data that there was some days with flow equal to zero. We agreed on skipping them, since they were due to incidents or strikes (as we saw on the news after some research).\newline
+We also saw we could separate the flow between the two directions, but our study was at the start only trying to predict the total flow, so we thought we could ignore that. 
+
+\chapter{Data preparation and final features}
+\section{Data preparation}
+\subsection{Preparation of tram data}
+
+
+\subsection{Preparation of weather data}
+\paragraph{}
+So, first we download two data sets and the documentation that goes with it. We concatenated them and identified the relevant columns for our analysis. \\
+We kept the temperature updated every 6 hours and the associated weather code. The others columns seemed less relevant for us, since we were trying to identify the effect of temperature and rain/snow on the flow. \\
+We could have kept the max wind speed, but since it was the maximum on a given day, it wasn't very representative of the weather when people might be prone to exceptionally use the tram. 
+Furthermore, we thought averaged and daily variables weren't relevant for our study. 
+
+\paragraph{}
+Now, we needed this dataset to match the tram's one. We tried to do it manually, but after a few unsuccessful attempts, we used an AI(Claude). 
+We considered using an AI to adapt a data set was ok, since the weather data set was available online. 
+We didn't provided the tram one, but only the structure it had to replicate. \\
+
+\paragraph{}
+At last, we categorized every weather code in 4 categories : 
+\begin{enumerate}
+    \item Rain (1). Thunderstorm falls in this category.
+    \item Snow (2)
+    \item Hail (3)
+    \item Every other one (0). 
+    It contains everything from cloudy to sunny, but none of the above.  
+\end{enumerate}
+
+\pagebreak
+\section{Final features}
+Here is a table of our final features and which their corresponding types. \\
+
+\begin{tabular}{|l|l|l|l|}
+\hline \textbf{Family} & \textbf{Type} & \textbf{Variable} & \textbf{Description} \\
+\hline Seasonality & Categorical & `Hour` & 0 to 24 hour of the day \\
+\hline Seasonality & Categorical & `Day of week` & 0 = monday … 6 = sunday \\
+\hline Exogenous & Binary & `Is\_workday` & 1 from monday to friday \\
+\hline Exogenous & Binary & `Is\_holiday` & 1 for holiday \\
+\hline Exogenous & Binary & `Is\_ferie` & 1 for public holiday \\
+\hline Exogenous & Binary & `Event` & 1 for event (example: Fete des Lumieres) \\
+\hline Exogenous & Quantitative & `Temperature` & 1 temperature measure in celcius every 6 hours \\
+\hline Exogenous & Categorical & `Associated number` & weather in 4 categories every hour \\
+\hline Lagged & Quantitative & `Flow\_h-1` & Flow 1 hour before \\
+\hline Lagged & Quantitative & `Flow\_h-24` & Flow 24 hour before \\
+\hline Lagged & Quantitative & `Flow\_s-1` & Flow 1 week before at the same hour \\
+\hline
+\end{tabular}
+
+\paragraph{}
+$Is\_peak\_hour$ was not kept as it would be collinear with a one-hot encoding 'Hour' feature.
+
 
 \chapter{Analysis and ML method}
 
