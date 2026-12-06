@@ -75,7 +75,16 @@ We also saw we could separate the flow between the two directions, but our study
 \chapter{Data preparation and final features}
 \section{Data preparation}
 \subsection{Preparation of tram data}
+\paragraph{}
+First, we removed the stations that were not located in Lyon, as we discussed in class. Then, since we wanted to focus on T1 tram data and flow, we removed all the data from the other lines and kept only the useful columns for us (eg : location data, direction of travel, name of the stop, flow, date and hour). 
+\newline 
+Now, according to our assumptions, we removed the COVID period and removed days were flow was equal to zero. We grouped the two directions of travel and removed the flow in the direction of travel 0, because we saw that we had 3 directions of travel, which is not possible on this line normally. This direction accounted for 1.3 percent of all our data, which didn't seem like a great enough portion of data to remove. 
+\newline
+We also realized we had more stations than the real number (63 in the data set vs 54 in real life). We then proceeded to remove the stations that were not on the line or were not relevant for our study: some counts were done at the end of a line for example. 
 
+\paragraph{}
+We also proceeded to add columns for the features that were relevant according to us. We split the dates into separate columns for the hours, the days of week, the day of month and the month. 
+We then added some new columns to know if the day was a work day or not and a holiday or not. We did the same with peak hours, but later realized it wouldn't be very useful since it was collinear with the hours. 
 
 \subsection{Preparation of weather data}
 \paragraph{}
@@ -99,7 +108,6 @@ At last, we categorized every weather code in 4 categories :
     It contains everything from cloudy to sunny, but none of the above.  
 \end{enumerate}
 
-\pagebreak
 \section{Final features}
 Here is a table of our final features and which their corresponding types. \\
 
@@ -122,9 +130,11 @@ Here is a table of our final features and which their corresponding types. \\
 \paragraph{}
 $Is\_peak\_hour$ was not kept as it would be collinear with a one-hot encoding 'Hour' feature.
 
-
 \chapter{Analysis and ML method}
 
+
+
 \chapter{Results and Conclusion}
+
 
 \end{document}
